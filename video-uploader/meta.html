@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Returning to My Video Uploader</title>
+<style>body{max-width:680px;margin:48px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif;color:#1c1c1c;background:#fff}h1{line-height:1.2}h2{margin-top:32px;font-size:20px}@media(prefers-color-scheme:dark){body{color:#eee;background:#161616}a{color:#7db5ff}}</style>
+</head>
+<body>
+<h1>Returning to My Video Uploader</h1>
+<p id="m">Sending you back to the app on this computer.</p>
+<script>
+// Passes the login answer to the app on this computer. Nothing is stored here.
+var q = new URLSearchParams(location.search), out = new URLSearchParams();
+['code', 'state', 'error', 'error_description'].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); });
+if (out.has('state')) location.replace('http://localhost:4600/oauth/meta?' + out);
+else document.getElementById('m').textContent = 'This page is only used while connecting an account in the app.';
+</script>
+</body>
+</html>
